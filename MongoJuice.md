@@ -49,7 +49,7 @@ Example: Find all the osds of the host *p-sbceph13* and only return the host and
 
 Special keys (begining with "__") can be used as working keys and will not appear in the result. 
 
-A command is at least defined by an action and a step number (to schedule the commands).
+A command is at least defined by an action and a step number (to schedule the commands, equals to 0 by default).
 4 command action types are available:
 
 **"get"**
@@ -70,3 +70,5 @@ This action is defined as the "find" action, but only one result is returned as 
 
 **"agregate"**
 TBD
+
+Example:
