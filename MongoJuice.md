@@ -84,4 +84,10 @@ TBD
 
 Example: find the ip adress of the host "p-sbceph13" and find all the "uuid" of the OSD running in this host
 
-`{"__host" : {"step": 0, "collection" : "hosts", "action" : "findOne", "select" : {"_id" : "p-sbceph13"}, "template" : {"hostip":1}, "depth" : 0}, "ip": {"step" : 1, "action":"get", "field":"@__host.hostip"}, "osds" : { "collection" : "osd", "action" : "find", "select" : {"host.$id" : "p-sbceph13"}, "template" : {"uuid":1}, "depth" : 0}}`
+`POST host/ceph {"__host" : {"step": 0, "collection" : "hosts", "action" : "findOne", "select" : {"_id" : "p-sbceph13"}, "template" : {"hostip":1}, "depth" : 0}, "ip": {"step" : 1, "action":"get", "field":"@__host.hostip"}, "osds" : { "collection" : "osd", "action" : "find", "select" : {"host.$id" : "p-sbceph13"}, "template" : {"uuid":1}, "depth" : 0}}`
+
+here, we use a private working key "__host" to store the host object and after we use a "get" command to only extract the IP adress. The last command directly finds the list of osd running on the host "p-sbceph13".
+
+The reponse looks like :
+
+`{"ip": "10.192.134.121", "osds": [{"_id": 0, "uuid": "0c13fe17-983b-4648-a594-9479027bff90"}, {"_id": 5, "uuid": "0c13fe17-983b-4648-a594-9479027bff95"}]}`
