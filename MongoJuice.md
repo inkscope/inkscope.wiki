@@ -65,6 +65,7 @@ the formats of the "select" and "template" respect those described previously.
 { "action" : "find", "step" :\<num\>, "collection" : \<name\>, "depth" : \<num\>,  "select" : \<spec\>, "template": \<fields\>}`
 
 **"findOne"**
+
 This action is defined as the "find" action, but only one result is returned as one object (not as list)
 
 **"agregate"**
