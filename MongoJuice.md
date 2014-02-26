@@ -15,7 +15,7 @@ It provides 3 methods to access the data of a mongodb.
 **Simple spec**
 Example: find the osd havind an id equal to 0
 
-`POST host/ceph/osd
+`POST host/ceph/osd</br>
 {"_id" : 0}`
 
 
