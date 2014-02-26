@@ -20,7 +20,7 @@ Example: find the osd havind an id equal to 0
 {"_id" : 0}`
 
 
-As defined in mongo spec, comparator functionc can be used.
+As defined in mongo spec, comparator functions can be used.
 Example: find all the osd with a laggy probability greater than 0.3 
 
 `POST host/ceph/osd
@@ -45,17 +45,27 @@ Example: Find all the osds of the host *p-sbceph13* and only return the host and
 # Format the data
 - *POST host/\<db-name\>*
 
-    the body should contains a JSON that is used to execute multiple request to pymongo. The embedded JSON describes the template of the expected response and the commands to execute to fill each field of this template: *{key : \<command\> (, key : \<command\>)\*}*
+    the body should contains a JSON that is used to execute multiple request to mongo. The embedded JSON describes the template of the expected response and the commands to execute to fill each field of this template: `{key : \<command\> (, key : \<command\>)\*}`
 
-Special keys (begining with "__") can be used as working keys and will ot appear in the result. 
+Special keys (begining with "__") can be used as working keys and will not appear in the result. 
 
-A command is at least defined by an action and a step (to schedule the commands)
+A command is at least defined by an action and a step number (to schedule the commands).
 4 command action types are available:
--- "get" :
 
-{ "action" : "get", "step" :\<num\>, "field" : \<path to a value\>}
+**"get"**
 
+the action _get_ allows to access the field value of a command result already stored. 
+`{ "action" : "get", "step" :\<num\>, "field" : \<path to a value\>}`
 
--- "find"
--- "findOne"
--- "agregate"
+**"find"**
+
+the action _find_ allows to use the find function of mongo and stores the result.
+it needs the following parameters : "collection", "depth", "select" and "template".  
+the formats of the "select" and "template" respect those described previously.
+{ "action" : "find", "step" :\<num\>, "collection" : \<name\>, "depth" : \<num\>,  "select" : \<spec\>, "template": \<fields\>}`
+
+**"findOne"**
+This action is defined as the "find" action, but only one result is returned as one object (not as list)
+
+**"agregate"**
+TBD
