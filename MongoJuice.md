@@ -55,7 +55,18 @@ A command is at least defined by an action and a step number (to schedule the co
 **"get"**
 
 the action _get_ allows to access the field value of a command result already stored. 
+
 `{ "action" : "get", "step" :\<num\>, "field" : \<path to a value\>}`
+
+the field describes the path to access the data. For a key "__k" already compute in a previous step as 
+
+`"__k" : { "a" : 0, "b" : [{"c": "result", "d" : "value"}, {"c" : "other", "d" : "zzz"}]}`
+
+To reach the value "result" of "c", the path is "@__k.b#0.c"
+
+"o.field" : access to the named field.
+
+"o#i" : o is considered as a list and i the place of the item in this list.
 
 **"find"**
 
@@ -71,4 +82,6 @@ This action is defined as the "find" action, but only one result is returned as 
 **"agregate"**
 TBD
 
-Example:
+Example: find the ip adress of the host "p-sbceph13" and find all the "uuid" of the OSD running in this host
+
+`{"__host" : {"step": 0, "collection" : "hosts", "action" : "findOne", "select" : {"_id" : "p-sbceph13"}, "template" : {"hostip":1}, "depth" : 0}, "ip": {"step" : 1, "action":"get", "field":"@__host.hostip"}, "osds" : { "collection" : "osd", "action" : "find", "select" : {"host.$id" : "p-sbceph13"}, "template" : {"uuid":1}, "depth" : 0}}`
