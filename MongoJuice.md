@@ -58,15 +58,15 @@ the action _get_ allows to access the field value of a command result already st
 
 `{ "action" : "get", "step" :\<num\>, "field" : \<path to a value\>}`
 
-the field describes the path to access the data. For a key "__k" already compute in a previous step as 
+The field describes the path to access the data. As example, for a key "__k" already computed in a previous step as 
 
 `"__k" : { "a" : 0, "b" : [{"c": "result", "d" : "value"}, {"c" : "other", "d" : "zzz"}]}`
 
-To reach the value "result" of "c", the path is "@__k.b#0.c"
+To reach the value "result" of "c", the path is "@__k.b#0.c".
 
-"o.field" : access to the named field.
+`o.field` : access to the named field.
 
-"o#i" : o is considered as a list and i the place of the item in this list.
+`o#i` : o is considered as a list and i the place of the item in this list.
 
 **"find"**
 
