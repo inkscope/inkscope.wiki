@@ -26,7 +26,7 @@ Example: find all the osd with a laggy probability greater than 0.3
 `POST host/ceph/osd
 {"laggy_probability" : {"$gt" : 0.3}}`
 
-Selection could be done on the embedded object
+Selection could be done on the embedded object.
 Example : find all the osds of the host  *p-sbceph13*
 
 `POST host/ceph/osd
@@ -35,7 +35,7 @@ Example : find all the osds of the host  *p-sbceph13*
 
 **Complex spec**
 
-Example: Find all the osds of the host  *p-sbceph13* and only return the host and laggy probability
+Example: Find all the osds of the host *p-sbceph13* and only return the host and laggy probability
 `POST host/ceph/osd
 {
 "$select" : {"host.$id" : "p-sbceph13"},
