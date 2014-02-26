@@ -82,7 +82,9 @@ This action is defined as the "find" action, but only one result is returned as 
 **"agregate"**
 TBD
 
-Example: find the ip adress of the host "p-sbceph13" and find all the "uuid" of the OSD running in this host
+## Example
+
+Find the ip adress of the host "p-sbceph13" and find all the "uuid" of the OSD running in this host
 
 `POST host/ceph {"__host" : {"step": 0, "collection" : "hosts", "action" : "findOne", "select" : {"_id" : "p-sbceph13"}, "template" : {"hostip":1}, "depth" : 0}, "ip": {"step" : 1, "action":"get", "field":"@__host.hostip"}, "osds" : { "collection" : "osd", "action" : "find", "select" : {"host.$id" : "p-sbceph13"}, "template" : {"uuid":1}, "depth" : 0}}`
 
