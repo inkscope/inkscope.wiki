@@ -15,7 +15,8 @@ It provides 3 methods to access the data of a mongodb.
 **Simple spec**
 Example: find the osd havind an id equal to 0
 
-`POST host/ceph/osd</br>
+`POST host/ceph/osd
+
 {"_id" : 0}`
 
 
@@ -23,18 +24,21 @@ As defined in mongo spec, comparator functionc can be used.
 Example: find all the osd with a laggy probability greater than 0.3 
 
 `POST host/ceph/osd
+
 {"laggy_probability" : {"$gt" : 0.3}}`
 
 Selection could be done on the embedded object
 Example : find all the osds of the host  *p-sbceph13*
 
 `POST host/ceph/osd
+
 {"host.$id" : "p-sbceph13"}`
 
 
 **Complex spec**
 Example: Find all the osds of the host  *p-sbceph13* and only return the host and laggy probability
 `POST host/ceph/osd
+
 {
 "$select" : {"host.$id" : "p-sbceph13"},
 "$template" : {"host":1, "laggy_probability":1}
