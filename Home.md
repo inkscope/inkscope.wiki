@@ -1,3 +1,5 @@
-Welcome to the inkscope wiki!
+Welcome to the inkScope wiki!
 
-* [Insatllation](Inkscope installation)
+* [Manual installation of inkScope](Inkscope installation)
+
+* [MongoJuice reference](MongoJuice)
