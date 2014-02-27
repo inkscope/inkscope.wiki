@@ -70,7 +70,7 @@ Apache V2 is already installed
 
     No need to restart Apache at this time
 
-## Install inkscopeCtrl
+## Installation of inkscopeCtrl
 
 1. install mod-wgsi for Apache
 
