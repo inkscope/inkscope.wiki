@@ -77,6 +77,10 @@ Apache V2 is already installed
 
 1. install python dependencies
 
+        sudo easy_install pymongo
+
+    or
+
         sudo pip install pymongo
 
     if pip is not installed, 
