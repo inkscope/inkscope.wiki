@@ -87,6 +87,10 @@ Apache V2 is already installed
 
         sudo apt-get install python-pip 
 
+1. run *install.sh* in inkscopeCtrl directory to copy conf files in /opt/inkscope/etc
+
+    modify /opt/inkscope/etc/inkscopeCtrl.conf to change mongoDB parameters
+
 1. add inkscopeCtrl in */etc/apache2/sites-available/inkScopeViz.conf*
 
     insert the following lines:
