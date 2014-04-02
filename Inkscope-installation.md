@@ -79,6 +79,10 @@ Apache V2 is already installed
 
         sudo pip install pymongo
 
+    if pip is not installed, 
+
+        sudo apt-get install python-pip 
+
 1. add inkscopeCtrl in */etc/apache2/sites-available/inkScopeViz.conf*
 
         insert the following lines:
