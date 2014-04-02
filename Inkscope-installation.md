@@ -34,7 +34,6 @@ Apache V2 is already installed
             <Directory "{inkScopeViz_folder}">
                 Options All
                 AllowOverride All
-                Require all granted
             </Directory>
 
             ScriptAlias /cgi-bin/ /usr/lib/cgi-bin/
