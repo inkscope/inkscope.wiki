@@ -75,7 +75,9 @@ Apache V2 is already installed
 
         sudo apt-get install libapache2-mod-wsgi
 
-1. install python dependencies
+1. install python dependencies : pymongo and flask
+
+    example for pymongo:
 
         sudo easy_install pymongo
 
