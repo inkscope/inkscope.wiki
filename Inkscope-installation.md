@@ -89,13 +89,13 @@ Apache V2 is already installed
 
 1. add inkscopeCtrl in */etc/apache2/sites-available/inkScopeViz.conf*
 
-        insert the following lines:
+    insert the following lines:
 
-            WSGIScriptAlias /inkscopeCtrl /var/www/inkscope/inkscopeCtrl/mongoJuice.wsgi
-            <Directory "/var/www/inkscope/inkscopeCtrl">
-                Order allow,deny
-                Allow from all
-            </Directory>
+        WSGIScriptAlias /inkscopeCtrl /var/www/inkscope/inkscopeCtrl/mongoJuice.wsgi
+        <Directory "/var/www/inkscope/inkscopeCtrl">
+            Order allow,deny
+            Allow from all
+        </Directory>
 
 1. restart Apache
 
