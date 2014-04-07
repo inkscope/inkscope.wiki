@@ -93,9 +93,7 @@ Apache V2 is already installed
 
     modify /opt/inkscope/etc/inkscopeCtrl.conf to change mongoDB parameters
 
-1. add inkscopeCtrl in */etc/apache2/sites-available/inkScopeViz.conf*
-
-    insert the following lines:
+1. add inkscopeCtrl in */etc/apache2/sites-available/inkScopeViz.conf*. For that, insert the following lines:
 
         WSGIScriptAlias /inkscopeCtrl /var/www/inkscope/inkscopeCtrl/mongoJuice.wsgi
         <Directory "/var/www/inkscope/inkscopeCtrl">
