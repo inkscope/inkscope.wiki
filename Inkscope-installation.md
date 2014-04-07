@@ -114,8 +114,17 @@ Apache V2 is already installed
 - a [mongodb](http://www.mongodb.org/) database
 - **ceph-rest-api** active
 - need package **python-dev** (on every host)
+
+    sudo apt-get install python-dev
+
 - need **psutil** python module (on every host)
+
+    sudo easy_install psutil
+
 - need **pymongo** python module (on every host)
+
+    sudo easy_install pymongo
+
 
 ### Installation
 
