@@ -44,6 +44,12 @@ Apache V2 is already installed
                 Allow from all
             </Directory>
 
+            WSGIScriptAlias /inkscopeCtrl {inkScopeCtrl_folder}/mongoJuice.wsgi
+            <Directory "{inkScopeCtrl_folder}">
+                Order allow,deny
+                Allow from all
+            </Directory>
+
             ErrorLog ${APACHE_LOG_DIR}/error.log
 
             # Possible values include: debug, info, notice, warn, error, crit,
@@ -56,7 +62,7 @@ Apache V2 is already installed
             CustomLog ${APACHE_LOG_DIR}/access.log combined
         </VirtualHost>
 
-    Be sure to modify *{inkScopeViz_folder}* and *{ceph_rest_api_url}* with the appropriate values
+    Be sure to modify *{inkScopeViz_folder}*, *{inkScopeCtrl_folder}* and *{ceph_rest_api_url}* with the appropriate values
 
 1. Enable proxy module in Apache (if not already enabled)
 
@@ -77,33 +83,23 @@ Apache V2 is already installed
 
 1. install python dependencies : pymongo and flask 0.10.1
 
-    example for pymongo:
+    if pip is not installed,
 
-        sudo easy_install pymongo
+        sudo apt-get install python-pip
 
-    or
+    for pymongo:
 
-        sudo pip install pymongo
+        sudo easy_install pymongo or sudo pip install pymongo
 
-    if pip is not installed, 
+    for flask:
 
-        sudo apt-get install python-pip 
+        sudo easy_install flask or sudo pip install flask
+
+
 
 1. run *install.sh* in inkscopeCtrl directory to copy conf files in /opt/inkscope/etc
 
-    modify /opt/inkscope/etc/inkscopeCtrl.conf to change mongoDB parameters
-
-1. add inkscopeCtrl in */etc/apache2/sites-available/inkScopeViz.conf*. For that, insert the following lines:
-
-        WSGIScriptAlias /inkscopeCtrl /var/www/inkscope/inkscopeCtrl/mongoJuice.wsgi
-        <Directory "/var/www/inkscope/inkscopeCtrl">
-            Order allow,deny
-            Allow from all
-        </Directory>
-
-1. restart Apache
-
-        sudo service apache2 restart
+    modify /opt/inkscope/etc/inkscopeCtrl.conf to change mongoDB parameters (mainly mongodb_host)
 
 
 ## Installation of InkscopeProbe
@@ -111,17 +107,17 @@ Apache V2 is already installed
 
 ### Prerequisites
 
-- a [mongodb](http://www.mongodb.org/) database
-- **ceph-rest-api** active
-- need package **python-dev** (on every host)
+- needs a [mongodb](http://www.mongodb.org/) database
+- needs a **ceph-rest-api** active on a machine
+- needs package **python-dev** (on every host)
 
     sudo apt-get install python-dev
 
-- need **psutil** python module (on every host)
+- needs **psutil** python module (on every host)
 
     sudo easy_install psutil
 
-- need **pymongo** python module (on every host)
+- needs **pymongo** python module (on every host)
 
     sudo easy_install pymongo
 
@@ -129,6 +125,8 @@ Apache V2 is already installed
 ### Installation
 
 run *install.sh* in inkscopeProbe directory to copy conf files in /opt/inkscope/etc and scripts in/opt/inkscope/bin
+
+You could make a link in /etc/init.d
 
 Two daemons are defined:
 
@@ -139,19 +137,32 @@ Two daemons are defined:
 ### SysProbe configuration
 
 Sysprobe collect and push the informations into a mongodb. The config file should be stored at /opt/inkscope/etc/sysprobe.conf and should look like this (json format). The unit of the refresh times is second.
-    
-You must adapt the values to your environment.
+
+You must adapt the values to your environment (mainly mongodb_host).
 
         {
-            "mongodb_host" : 10.10.10.10,
-            "mongodb_port" : 27017,
-            "cluster": "ceph",
-            "mem_refresh": 60,
-            "swap_refresh": 600,
-            "disk_refresh": 60,
-            "partition_refresh": 60,
-            "cpu_refresh": 60,
-            "net_refresh": 30,
+        "mongodb_host" : "10.10.10.10",
+        "is_mongo_replicat" : 0,
+        "mongodb_set" : "mongodb0:27017,mongodb1:27017,mongodb2:27017",
+        "mongodb_replicaSet" : "replmongo0",
+        "mongodb_read_preference" : "ReadPreference.SECONDARY_PREFERRED",
+        "mongodb_port" : 27017,
+        "is_mongo_authenticate" : 0,
+        "mongodb_user":"ceph",
+        "mongodb_passwd":"monpassword",
+        "cluster": "ceph",
+        "mem_refresh": 60,
+        "swap_refresh": 600,
+        "disk_refresh": 60,
+        "partition_refresh": 60,
+        "cpu_refresh": 30,
+        "net_refresh": 30,
+        "mem_window": 1200,
+        "swap_window": 3600,
+        "disk_window": 1200,
+        "partition_window": 1200,
+        "cpu_window": 1200,
+        "net_window": 1200
         }
 
 Sysprobe is defined as a daemon:
@@ -164,17 +175,29 @@ A Ceph info collector (cephprobe.py) should be run on a node thant can access to
 
 The config file be stored at /opt/inkscope/etc/cephprobe.conf and should look like this (json format). The unit of the refresh times is second.
 
+You must adapt the values to your environment (mainly mongodb_host and ceph_rest_api).
+
         {
-            "mongodb_host" : 10.10.10.10,
-            "mongodb_port" : 27017,
-            "cluster" : "ceph",
-            "ceph_conf": "/etc/ceph/ceph.conf",
-            "ceph_rest_api": '127.0.0.1:5000',
-            "status_refresh": 3,
-            "osd_dump_refresh": 3,
-            "pg_dump_refresh": 60,
-            "crushmap_refresh": 60,
-            "df_refresh": 60
+          "mongodb_host" : "10.10.10.10",
+          "is_mongo_replicat" : 0,
+          "mongodb_set" : "mongodb0:27017,mongodb1:27017,mongodb2:27017",
+          "mongodb_replicaSet" : "replmongo0",
+          "mongodb_read_preference" : "ReadPreference.SECONDARY_PREFERRED",
+          "mongodb_port" : 27017,
+          "is_mongo_authenticate" : 0,
+          "mongodb_user":"ceph",
+          "mongodb_passwd":"monpasswd",
+          "cluster" : "ceph",
+          "ceph_conf": "/etc/ceph/ceph.conf",
+          "ceph_rest_api": "10.10.10.11:5000",
+          "status_refresh": 3,
+          "osd_dump_refresh": 3,
+          "pg_dump_refresh": 60,
+          "crushmap_refresh": 60,
+          "df_refresh": 60,
+          "cluster_window": 1200,
+          "osd_window": 1200,
+          "pool_window": 1200
         }
 
 Cephprobe is defined as a daemon:
