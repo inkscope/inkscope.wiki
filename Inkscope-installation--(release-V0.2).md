@@ -9,11 +9,11 @@ _in the following stages, we have chosen /var/www/inkscope_
 
 # Installation
 
-## Installation of inkscopeViz
+## Installation of inkscopeViz and inkscopeAdm
 
 Apache V2 is already installed
 
-1. Choose a tcp port for inkScopeViz
+1. Choose a tcp port for inkScope
 
     *in the following stages, we have chosen 8080*
 
@@ -21,17 +21,17 @@ Apache V2 is already installed
 
         Listen 8080
 
-1. Create a virtual host named **inkScopeViz**
+1. Create a virtual host named **inkScope**
 
     in the folder */etc/apache2/sites-available* ,
-    create a file *inkScopeViz.conf* with this content:
+    create a file *inkScope.conf* with this content:
 
         <VirtualHost *:8080>
             ServerName  localhost
             ServerAdmin webmaster@localhost
 
-            DocumentRoot {inkScopeViz_folder}
-            <Directory "{inkScopeViz_folder}">
+            DocumentRoot {inkScope_folder}
+            <Directory "{inkScope_folder}">
                 Options All
                 AllowOverride All
             </Directory>
@@ -44,8 +44,8 @@ Apache V2 is already installed
                 Allow from all
             </Directory>
 
-            WSGIScriptAlias /inkscopeCtrl {inkScopeCtrl_folder}/mongoJuice.wsgi
-            <Directory "{inkScopeCtrl_folder}">
+            WSGIScriptAlias /inkscopeCtrl {inkScope_folder}/inkScopeCtrl/inkscopeCtrl.wsgi
+            <Directory "{inkScope_folder}/inkScopeCtrl">
                 Order allow,deny
                 Allow from all
             </Directory>
@@ -62,16 +62,16 @@ Apache V2 is already installed
             CustomLog ${APACHE_LOG_DIR}/access.log combined
         </VirtualHost>
 
-    Be sure to modify *{inkScopeViz_folder}*, *{inkScopeCtrl_folder}* and *{ceph_rest_api_url}* with the appropriate values
+    Be sure to modify *{inkScope_folder}*  and *{ceph_rest_api_url}* with the appropriate values
 
 1. Enable proxy module in Apache (if not already enabled)
 
         sudo a2enmod proxy_http
         sudo service apache2 restart
 
-1. Enable InkScopeViz virtual host:
+1. Enable InkScope virtual host:
 
-        sudo a2ensite inkScopeViz
+        sudo a2ensite inkScope
 
     No need to restart Apache at this time
 
@@ -99,7 +99,10 @@ Apache V2 is already installed
 
 1. run *install.sh* in inkscopeCtrl directory to copy conf files in /opt/inkscope/etc
 
-    modify /opt/inkscope/etc/inkscopeCtrl.conf to change mongoDB parameters (mainly mongodb_host)
+    modify /opt/inkscope/etc/inkscopeCtrl.conf to change:
+
+    - mongoDB parameters (mainly mongodb_host)
+    - radosgw parameters
 
 
 ## Installation of InkscopeProbe
