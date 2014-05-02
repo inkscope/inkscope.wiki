@@ -2,7 +2,7 @@
 
 # Welcome to the inkScope wiki!
 
-* [Manual installation of inkScope](Inkscope installation (release V0.2))
+* [Manual installation of inkScope](Inkscope-installation-(release-V0.2))
 
 * [MongoJuice reference](MongoJuice)
 
