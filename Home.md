@@ -8,5 +8,5 @@
 
 
 Previous releases:
-* [Manual installation of inkScope](Inkscope installation (release V0.1))
+* [Manual installation of inkScope](Inkscope-installation-(release-V0.1))
 
