@@ -95,7 +95,7 @@ Apache V2 is already installed
 
         sudo easy_install flask or sudo pip install flask
 
-If you are running Ubuntu 12.04 or a earlier version, you need to get your python-requests module updated to a version >= 1.1.0.
+If you are running Ubuntu 12.04 or an earlier version, you need to get your python-requests module updated to a version >= 1.1.0.
 
 1. run *install.sh* in inkscopeCtrl directory to copy conf files in /opt/inkscope/etc
 
