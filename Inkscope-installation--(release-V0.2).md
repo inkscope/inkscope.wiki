@@ -76,12 +76,12 @@ Apache V2 is already installed
     No need to restart Apache at this time
 
 ## Installation of inkscopeCtrl
-0
+
 1. install mod-wgsi for Apache
 
         sudo apt-get install libapache2-mod-wsgi
 
-1. install python dependencies : pymongo and flask 0.10.1
+2. install python dependencies : pymongo and flask 0.10.1
 
     if pip is not installed,
 
@@ -95,9 +95,9 @@ Apache V2 is already installed
 
         sudo easy_install flask or sudo pip install flask
 
-If you are running Ubuntu 12.04 or an earlier version, you need to get your python-requests module updated to a version >= 1.1.0.
+    If you are running Ubuntu 12.04 or an earlier version, you need to get your python-requests module updated to a version >= 1.1.0.
 
-1. run *install.sh* in inkscopeCtrl directory to copy conf files in /opt/inkscope/etc
+3. run *install.sh* in inkscopeCtrl directory to copy conf files in /opt/inkscope/etc
 
     modify /opt/inkscope/etc/inkscopeCtrl.conf to change:
 
