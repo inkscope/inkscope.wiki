@@ -44,7 +44,7 @@ Apache V2 is already installed
                 Allow from all
             </Directory>
 
-            WSGIScriptAlias /inkscopeCtrl {inkScope_folder}/inkScopeCtrl/inkscopeCtrl.wsgi
+            WSGIScriptAlias /inkscopeCtrl {inkScope_folder}/inkscopeCtrl/inkscopeCtrl.wsgi
             <Directory "{inkScope_folder}/inkScopeCtrl">
                 Order allow,deny
                 Allow from all
@@ -81,7 +81,7 @@ Apache V2 is already installed
 
         sudo apt-get install libapache2-mod-wsgi
 
-2. install python dependencies : pymongo and flask 0.10.1
+2. install python dependencies : pymongo, python-requests, and flask 0.10.1
 
     if pip is not installed,
 
