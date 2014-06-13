@@ -3,12 +3,11 @@
 # Welcome to the inkScope wiki!
 
 * [Manual installation of inkScope V0.3](Inkscope-installation--(release-V0.3))
-
+* [Ugrading](Inkscope-upgrading)
 * [MongoJuice reference](MongoJuice)
 
 
 Previous releases:
 * [Manual installation of inkScope V0.2](Inkscope-installation--(release-V0.2))
-
 * [Manual installation of inkScope v0.1](Inkscope-installation--(release-V0.1))
 
