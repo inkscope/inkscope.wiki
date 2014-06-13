@@ -3,7 +3,7 @@
 # Welcome to the inkScope wiki!
 
 * [Manual installation of inkScope V0.3](Inkscope-installation--(release-V0.3))
-* [Ugrading](Inkscope-upgrading)
+* [Ugrading Inkscope](Upgrading-Inkscope)
 * [MongoJuice reference](MongoJuice)
 
 
