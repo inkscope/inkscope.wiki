@@ -206,3 +206,11 @@ You must adapt the values to your environment (mainly mongodb_host and ceph_rest
 Cephprobe is defined as a daemon:
 
         cephprobe.py start|stop|restart
+
+### Console configuration
+
+ <Ifmodule mod_proxy.c>
+         <Location /shell>
+                 ProxyPass http://v-intceph09:4200
+         </Location>
+ </IfModule>
