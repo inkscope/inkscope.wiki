@@ -209,8 +209,8 @@ Cephprobe is defined as a daemon:
 
 ### Console configuration
 
- <Ifmodule mod_proxy.c>
+ '<Ifmodule mod_proxy.c>
          <Location /shell>
-                 ProxyPass http://v-intceph09:4200
+                 ProxyPass http://hostname:4200
          </Location>
- </IfModule>
+ </IfModule>'
