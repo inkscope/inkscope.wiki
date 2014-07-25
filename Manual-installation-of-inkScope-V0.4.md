@@ -207,7 +207,8 @@ Cephprobe is defined as a daemon:
 
         cephprobe.py start|stop|restart
 
-### Console configuration
+### Console configuration (Shellinabox)
+Install shellinabox and modify /etc/apache2/site-available/inkscope.conf to add the following lines:
 
         <Ifmodule mod_proxy.c>
                 <Location /shell>
