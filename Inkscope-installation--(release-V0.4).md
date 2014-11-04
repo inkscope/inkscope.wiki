@@ -1,3 +1,5 @@
+**This documentation is only for V.04 release. It doesn't go with current master branch.**
+
 # prequisites
 Inkscope needs severals other products:
 * [Apache 2](http://httpd.apache.org/)
