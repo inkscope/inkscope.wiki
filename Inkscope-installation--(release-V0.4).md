@@ -7,7 +7,7 @@ Inkscope needs severals other products:
 
 Download all the directories of the inkScope project to a folder of your choice
 
-_in the following stages, we have chosen /var/www/inkscope_
+_in the following stages, we have chosen **/var/www/inkscope**_
 
 # Installation
 
