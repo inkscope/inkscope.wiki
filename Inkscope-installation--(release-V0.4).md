@@ -83,12 +83,15 @@ Apache V2 is already installed
 
         sudo apt-get install libapache2-mod-wsgi
 
-2. install python dependencies : pymongo, python-requests, and flask 0.10.1
+2. install python dependencies : simplejson, pymongo, python-requests, and flask 0.10.1
 
     if pip is not installed,
 
         sudo apt-get install python-pip
+    
+    for simplejson:
 
+        sudo easy_install simplejson or sudo pip install simplejson
     for pymongo:
 
         sudo easy_install pymongo or sudo pip install pymongo
