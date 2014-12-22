@@ -19,7 +19,7 @@ Apache V2 is already installed
 
     *in the following stages, we have chosen 8080*
 
-1. Modify Apache conf file /etc/apache2/port.conf to add the following line
+1. Modify Apache conf file /etc/apache2/ports.conf to add the following line
 
         Listen 8080
 
