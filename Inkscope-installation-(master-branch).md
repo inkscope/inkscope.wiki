@@ -1,3 +1,8 @@
+Installation
+* [inkscopeViz](# Installation of inkscopeViz)
+* [inkscopeCtrl](# Installation of inkscopeCtrl)
+* [inkscopeProbe](# Installation of InkscopeProbe)
+
 # prequisites
 Inkscope needs severals other products:
 * [Apache 2](http://httpd.apache.org/)
