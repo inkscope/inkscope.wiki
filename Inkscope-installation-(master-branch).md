@@ -1,7 +1,7 @@
 Installation
-* [inkscopeViz](# Installation of inkscopeViz)
-* [inkscopeCtrl](# Installation of inkscopeCtrl)
-* [inkscopeProbe](# Installation of InkscopeProbe)
+* [inkscopeViz](#Installation of inkscopeViz)
+* [inkscopeCtrl](#Installation of inkscopeCtrl)
+* [inkscopeProbe](#Installation of InkscopeProbe)
 
 # prequisites
 Inkscope needs severals other products:
