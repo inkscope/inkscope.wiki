@@ -1,3 +1,7 @@
+Configuration tips:
+* [Security](#security)
+* [Rados gateway administration](#rados-gateway-administration)
+
 # Security
 
 There's natively no security mechanism in inkscope.
@@ -19,3 +23,21 @@ I you use this mechanism, you should put the host where inkscope it installed in
      </LIMIT>
 
 For more information on .htaccess, have a look at [Apache htaccess tutorial](http://httpd.apache.org/docs/current/howto/htaccess.html)
+
+
+# Rados gateway administration
+
+In order to manage radosgw users and buckets, you must first create a dedicated user via the radosdw-admin command line. 
+
+    radosgw-admin user create --uid=inkscope --display-name="Inkscope admin" --access-key=accesskey \
+                              --secret=secretkey --caps="user=*;metadata=*;bucket=*"
+
+accesskey and secretkey must be set in inkscope.conf file.
+
+    "radosgw_url": "http://my-radosgw-host",
+    "radosgw_admin": "admin",
+    "radosgw_key": "accesskey",
+    "radosgw_secret": "secretkey",
+ 
+The "radosgw_admin" should match the ceph config parameter _rgw_admin_entry_ (default is admin)
+
