@@ -29,8 +29,9 @@ For more information on .htaccess, have a look at [Apache htaccess tutorial](htt
 
 In order to manage radosgw users and buckets, you must first create a dedicated user via the radosdw-admin command line. 
 
-    radosgw-admin user create --uid=inkscope --display-name="Inkscope admin" --access-key=accesskey \
-                              --secret=secretkey --caps="user=*;metadata=*;bucket=*"
+    radosgw-admin user create --uid=inkscope --display-name="Inkscope admin" \
+                              --access-key=accesskey --secret=secretkey \
+                              --caps="user=*;metadata=*;bucket=*"
 
 accesskey and secretkey must be set in inkscope.conf file.
 
