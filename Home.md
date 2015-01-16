@@ -5,6 +5,7 @@
 * [Manual installation of inkScope (master branch)](Inkscope installation (master branch))
 * [Manual installation of inkScope V0.4](Inkscope-installation--(release-V0.4))
 * [Ugrading Inkscope](Upgrading-Inkscope)
+* [Configuration tips](Configuration tips)
 * [MongoJuice reference](MongoJuice)
 
 
