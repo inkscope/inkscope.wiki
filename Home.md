@@ -2,6 +2,8 @@
 
 # Welcome to the inkScope wiki!
 
+All modules have been packaged: see [inkScope packaging](https://github.com/inkscope/inkscope-packaging)
+
 * [Manual installation of inkScope (master branch)](Inkscope installation (master branch))
 * [Manual installation of inkScope V0.4](Inkscope-installation--(release-V0.4))
 * [Ugrading Inkscope](Upgrading-Inkscope)
