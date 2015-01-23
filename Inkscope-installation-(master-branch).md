@@ -161,6 +161,8 @@ Apache V2 is already installed
 
 - needs a [mongodb](http://www.mongodb.org/) database
 - needs a **ceph-rest-api** active on a machine
+*ceph-rest-api** can be launched as an apache wsgi application on the same server that inkscopeCtrl. See [Configuration tips](https://github.com/inkscope/inkscope/wiki/Configuration%20tips)
+
 - needs package **python-dev** (on every host)
 
     sudo apt-get install python-dev
