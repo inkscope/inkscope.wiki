@@ -1,6 +1,7 @@
 Configuration tips:
 * [Security](#security)
 * [Rados gateway administration](#rados-gateway-administration)
+* [ceph-rest-api](#rceph-rest-api)
 
 # Security
 
@@ -41,4 +42,40 @@ accesskey and secretkey must be set in inkscope.conf file.
     "radosgw_secret": "secretkey",
  
 The "radosgw_admin" should match the ceph config parameter _rgw_admin_entry_ (default is admin)
+
+# ceph-rest-api
+
+inkscope needs a ceph-rest-api to be running. 
+
+You can start a standalone instance form the command line:
+    
+    nohup ceph-rest-api -i admin&
+
+A better way is to make ceph-rest-api part of the inkscope server by launching ceph-rest-api as an apache wsgi application.
+
+For this you need to add the following lines to your Apache inkscope.conf and delete the lines referring to proxy:
+
+    RewriteEngine On
+    RewriteRule ^/ceph-rest-api/(.*)$ /ceph_rest_api/api/v0.1/$1 [R=301,NC,L]
+    WSGIScriptAlias /ceph_rest_api /var/www/inkscope/inkscopeCtrl/ceph-rest-api.wsgi
+    <Directory "/home/arid6405/dev/inkscope/inkScopeCtrl">
+        Require all granted
+    </Directory>
+
+You need also to enable mod_rewrite module:
+
+    a2enmode rewrite
+    service apache restart
+
+When this is done, you will have to modify the file /opt/inkscope/etc/inkscope.conf:
+
+    "ceph_rest_api": "ceph_rest_api_host:5000",
+    "ceph_rest_api_subfolder": "",
+
+to
+
+    "ceph_rest_api": "inkscope_host:inkscope_port",
+    "ceph_rest_api_subfolder": "ceph_rest_api",
+
+Don't forget to restart cephprobe after this.
 
