@@ -58,14 +58,14 @@ For this you need to add the following lines to your Apache inkscope.conf and de
     RewriteEngine On
     RewriteRule ^/ceph-rest-api/(.*)$ /ceph_rest_api/api/v0.1/$1 [R=301,NC,L]
     WSGIScriptAlias /ceph_rest_api /var/www/inkscope/inkscopeCtrl/ceph-rest-api.wsgi
-    <Directory "/home/arid6405/dev/inkscope/inkScopeCtrl">
+    <Directory "/var/www/inkscope/inkScopeCtrl">
         Require all granted
     </Directory>
 
 You need also to enable mod_rewrite module:
 
-    a2enmode rewrite
-    service apache restart
+    a2enmod rewrite
+    service apache2 restart
 
 When this is done, you will have to modify the file /opt/inkscope/etc/inkscope.conf:
 
