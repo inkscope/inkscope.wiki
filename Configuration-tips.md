@@ -1,7 +1,7 @@
 Configuration tips:
 * [Security](#security)
 * [Rados gateway administration](#rados-gateway-administration)
-* [ceph-rest-api](#rceph-rest-api)
+* [ceph-rest-api](#ceph-rest-api)
 
 # Security
 
