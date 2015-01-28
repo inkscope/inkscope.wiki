@@ -53,7 +53,7 @@ You can start a standalone instance form the command line:
 
 A better way is to make ceph-rest-api part of the inkscope server by launching ceph-rest-api as an apache wsgi application.
 
-For this you need to add the following line in your <cluster>.conf:
+For this you need to add the following line in global section in your \<cluster\>.conf:
 
     log_file = /dev/null
 
