@@ -53,6 +53,12 @@ You can start a standalone instance form the command line:
 
 A better way is to make ceph-rest-api part of the inkscope server by launching ceph-rest-api as an apache wsgi application.
 
+For this you need to add the following line in your <cluster>.conf:
+
+    log_file = /dev/null
+
+It is probably possible to create a specific cephx client for the restapi and put this line only for him.
+
 For this you need to add the following lines to your Apache inkscope.conf and delete the lines referring to proxy:
 
     RewriteEngine On
