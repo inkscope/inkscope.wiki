@@ -57,13 +57,13 @@ You need to create a ceph user named client.restapi with caps : [mds] allow, [mo
 
     sudo ceph auth get-or-create client.restapi mds 'allow' osd 'allow *' mon 'allow *' > /etc/ceph/ceph.client.restapi.keyring
 
-Then you need to add the following line in global section in your \<cluster\>.conf:
+Then you need to add the following section in your \<cluster\>.conf:
 
     [client.restapi]
         log_file = /dev/null
         keyring = /etc/ceph/ceph.client.restapi.keyring
 
-After that, you need to add the following lines to your Apache inkscope.conf and delete the lines referring to proxy:
+After that, you need to add the following lines to your Apache inkscope.conf and **delete the lines** referring to proxy:
 
     RewriteEngine On
     RewriteRule ^/ceph-rest-api/(.*)$ /ceph_rest_api/api/v0.1/$1 [R=301,NC,L]
