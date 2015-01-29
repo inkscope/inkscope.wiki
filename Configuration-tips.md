@@ -53,13 +53,17 @@ You can start a standalone instance form the command line:
 
 A better way is to make ceph-rest-api part of the inkscope server by launching ceph-rest-api as an apache wsgi application.
 
-For this you need to add the following line in global section in your \<cluster\>.conf:
+You need to create a ceph user named client.restapi with caps : [mds] allow, [mon] allow * , [osd] allow *
 
-    log_file = /dev/null
+    sudo ceph auth get-or-create client.restapi mds 'allow' osd 'allow *' mon 'allow *' > /etc/ceph/ceph.client.restapi.keyring
 
-It is probably possible to create a specific cephx client for the restapi and put this line only for him.
+Then you need to add the following line in global section in your \<cluster\>.conf:
 
-For this you need to add the following lines to your Apache inkscope.conf and delete the lines referring to proxy:
+    [client.restapi]
+        log_file = /dev/null
+        keyring = /etc/ceph/ceph.client.restapi.keyring
+
+After that, you need to add the following lines to your Apache inkscope.conf and delete the lines referring to proxy:
 
     RewriteEngine On
     RewriteRule ^/ceph-rest-api/(.*)$ /ceph_rest_api/api/v0.1/$1 [R=301,NC,L]
@@ -83,5 +87,5 @@ to
     "ceph_rest_api": "inkscope_host:inkscope_port",
     "ceph_rest_api_subfolder": "ceph_rest_api",
 
-Don't forget to restart cephprobe after this.
+Don't forget to restart cephprobe.py after this.
 
