@@ -14,5 +14,5 @@ Previous releases:
 * [Manual installation of inkScope V0.4](Inkscope-installation--(V0.4))
 * [Manual installation of inkScope V0.3](Inkscope-installation--(V0.3))
 * [Manual installation of inkScope V0.2](Inkscope-installation--(V0.2))
-* [Manual installation of inkScope v0.1](Inkscope-installation--(V0.1))
+* [Manual installation of inkScope V0.1](Inkscope-installation--(V0.1))
 
