@@ -4,7 +4,7 @@
 
 All modules have been packaged: see [inkScope packaging](https://github.com/inkscope/inkscope-packaging)
 
-* [Manual installation of inkScope (V0.5)](Inkscope installation (V0.5))
+* [Manual installation of inkScope (V1.1)](Inkscope installation (V1.1))
 * [Ugrading Inkscope](Upgrading-Inkscope)
 * [Configuration tips](Configuration tips)
 * [MongoJuice reference](MongoJuice)
