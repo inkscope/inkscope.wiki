@@ -1,4 +1,4 @@
-**This documentation is only for V.04 release. It doesn't go with current master branch.** For this, have a look to  [Manual installation of inkScope (V0.5)](Inkscope installation (V0.5))
+**This documentation is only for V.04 release. It doesn't go with current master branch.** For this, have a look to  [Manual installation of inkScope (V1.1)](Inkscope installation (V1.1))
 
 # prequisites
 Inkscope needs severals other products:
