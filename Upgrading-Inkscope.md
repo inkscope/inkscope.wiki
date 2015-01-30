@@ -1,4 +1,4 @@
-##  upgrading from V0.4 to master branch
+##  upgrading from V0.4 to V0.5 or master branch
 - update the inkScope folder 
 - run _install.sh_ in the inkScope folder
 - in /opt/inkscope/etc, inkscope.conf replaces inkscopeCtrl.conf, sysprobe.cond and cephprobe.conf. Modify inkscope.conf accordingly to older conf files.
