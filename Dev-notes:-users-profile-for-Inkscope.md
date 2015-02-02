@@ -17,7 +17,7 @@ What the functionnalities to forbid for supervirors:
 
 ##The Apache way##
 ###client side###
-AT the client side, we just have to hide the access to forbidden page, or hide forbidden action buttons.
+At the client side, we just have to hide the access to forbidden page, or hide forbidden action buttons.
 For this we could apply a ccs style class (with display:none)
 ###server side###
 - serve the css according tu user
