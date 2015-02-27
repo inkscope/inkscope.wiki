@@ -32,7 +32,7 @@ In order to manage radosgw users and buckets, you must first create a dedicated 
 
     radosgw-admin user create --uid=inkscope --display-name="Inkscope admin" \
                               --access-key=accesskey --secret=secretkey \
-                              --caps="user=*;metadata=*;bucket=*"
+                              --caps="users=*;metadata=*;buckets=*"
 
 accesskey and secretkey must be set in inkscope.conf file.
 
