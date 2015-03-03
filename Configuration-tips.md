@@ -71,6 +71,7 @@ After that, you need to add the following lines to your Apache inkscope.conf and
     <Directory "/var/www/inkscope/inkScopeCtrl">
         Require all granted
     </Directory>
+![](https://github.com/inkscope/inkscope/raw/master/documentation/ceph-rest-api-via-wsgi.png)
 
 You need also to enable mod_rewrite module:
 
