@@ -1,6 +1,6 @@
 Pool 
 
-    - Création/Liste/Suppression de snapshots
+    _- Création/Liste/Suppression de snapshots_(done)
     - Export de snapshot
     - Lister le contenu d'un pool avec un filtre
 
