@@ -172,7 +172,7 @@ Apache V2 is already installed
 
     sudo apt-get install python-dev
 
-- needs **psutil** python module (on every host)
+- needs **psutil** python module (on every host). **Do not install python-psutil but use pip or easy_install to install psutil.**
 
     sudo easy_install psutil
 
