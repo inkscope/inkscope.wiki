@@ -228,9 +228,9 @@ Cephprobe is defined as a daemon:
 
 1. Modify /etc/apache2/site-available/inkScope.conf to add the following line after _ProxyPass /ceph-rest-api/ ..._:
 
-```ApacheConf
-        ProxyPass /shell http://<hostname>:4200/
-```
+    ```ApacheConf
+    ProxyPass /shell http://<hostname>:4200/
+    ```
 
     where hostname is the host where shell in a box is installed.
 
