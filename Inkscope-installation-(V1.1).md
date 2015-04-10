@@ -33,41 +33,41 @@ Apache V2 is already installed
     in the folder */etc/apache2/sites-available* ,
     create a file *inkScope.conf* with this content:
     ```ApacheConf
-        <VirtualHost *:8080>
-            ServerName  localhost
-            ServerAdmin webmaster@localhost
+    <VirtualHost *:8080>
+        ServerName  localhost
+        ServerAdmin webmaster@localhost
 
-            DocumentRoot {inkScope_folder}
-            <Directory "{inkScope_folder}">
-                Options All
-                AllowOverride All
-            </Directory>
+        DocumentRoot {inkScope_folder}
+        <Directory "{inkScope_folder}">
+            Options All
+            AllowOverride All
+        </Directory>
 
-            ScriptAlias /cgi-bin/ /usr/lib/cgi-bin/
-            <Directory "/usr/lib/cgi-bin">
-                AllowOverride None
-                Options +ExecCGI -MultiViews +SymLinksIfOwnerMatch
-                Order allow,deny
-                Allow from all
-            </Directory>
+        ScriptAlias /cgi-bin/ /usr/lib/cgi-bin/
+        <Directory "/usr/lib/cgi-bin">
+            AllowOverride None
+            Options +ExecCGI -MultiViews +SymLinksIfOwnerMatch
+            Order allow,deny
+            Allow from all
+        </Directory>
 
-            WSGIScriptAlias /inkscopeCtrl {inkScope_folder}/inkscopeCtrl/inkscopeCtrl.wsgi
-            <Directory "{inkScope_folder}/inkScopeCtrl">
-                Order allow,deny
-                Allow from all
-            </Directory>
+        WSGIScriptAlias /inkscopeCtrl {inkScope_folder}/inkscopeCtrl/inkscopeCtrl.wsgi
+        <Directory "{inkScope_folder}/inkScopeCtrl">
+            Order allow,deny
+            Allow from all
+        </Directory>
 
-            ErrorLog ${APACHE_LOG_DIR}/error.log
+        ErrorLog ${APACHE_LOG_DIR}/error.log
 
-            # Possible values include: debug, info, notice, warn, error, crit,
-            # alert, emerg.
-            LogLevel warn
+        # Possible values include: debug, info, notice, warn, error, crit,
+        # alert, emerg.
+        LogLevel warn
 
-            ProxyRequests Off  # we don't want a "forward proxy", but only a "Reverse proxy"
-            ProxyPass /ceph-rest-api/ {ceph_rest_api_url}
+        ProxyRequests Off  # we don't want a "forward proxy", but only a "Reverse proxy"
+        ProxyPass /ceph-rest-api/ {ceph_rest_api_url}
 
-            CustomLog ${APACHE_LOG_DIR}/access.log combined
-        </VirtualHost>
+        CustomLog ${APACHE_LOG_DIR}/access.log combined
+    </VirtualHost>
     ```
 
     Be sure to modify *{inkScope_folder}*  and *{ceph_rest_api_url}* with the appropriate values
@@ -119,44 +119,44 @@ Apache V2 is already installed
     The configuration file looks like this:
 
     ```Json
-                {    
-                "ceph_conf": "/etc/ceph/ceph.conf",
-                "ceph_rest_api": "10.10.10.11:5000",
-                "mongodb_host" : "10.10.10.10",
-                "mongodb_set" : "mongodb0:27017,mongodb1:27017,mongodb2:27017",
-                "mongodb_replicaSet" : "replmongo0",
-                "mongodb_read_preference" : "ReadPreference.SECONDARY_PREFERRED",
-                "mongodb_port" : 27017,
-                "mongodb_user":"ceph",
-                "mongodb_passwd":"monpassword",
-                "is_mongo_authenticate" : 0,
-                "is_mongo_replicat" : 0,
-                "cluster": "ceph",
-                "status_refresh": 3,
-                "osd_dump_refresh": 3,
-                "pg_dump_refresh": 60,
-                "crushmap_refresh": 60,
-                "df_refresh": 60,
-                "cluster_window": 1200,
-                "osd_window": 1200,
-                "pool_window": 1200,
-                "mem_refresh": 60,
-                "swap_refresh": 600,
-                "disk_refresh": 60,
-                "partition_refresh": 60,
-                "cpu_refresh": 30,
-                "net_refresh": 30,
-                "mem_window": 1200,
-                "swap_window": 3600,
-                "disk_window": 1200,
-                "partition_window": 1200,
-                "cpu_window": 1200,
-                "net_window": 1200,
-                "radosgw_url": "http://127.0.0.1:80",
-                "radosgw_admin": "admin",
-                "radosgw_key": "access-key",
-                "radosgw_secret": "secret-key"
-                }
+    {    
+        "ceph_conf": "/etc/ceph/ceph.conf",
+        "ceph_rest_api": "10.10.10.11:5000",
+        "mongodb_host" : "10.10.10.10",
+        "mongodb_set" : "mongodb0:27017,mongodb1:27017,mongodb2:27017",
+        "mongodb_replicaSet" : "replmongo0",
+        "mongodb_read_preference" : "ReadPreference.SECONDARY_PREFERRED",
+        "mongodb_port" : 27017,
+        "mongodb_user":"ceph",
+        "mongodb_passwd":"monpassword",
+        "is_mongo_authenticate" : 0,
+        "is_mongo_replicat" : 0,
+        "cluster": "ceph",
+        "status_refresh": 3,
+        "osd_dump_refresh": 3,
+        "pg_dump_refresh": 60,
+        "crushmap_refresh": 60,
+        "df_refresh": 60,
+        "cluster_window": 1200,
+        "osd_window": 1200,
+        "pool_window": 1200,
+        "mem_refresh": 60,
+        "swap_refresh": 600,
+        "disk_refresh": 60,
+        "partition_refresh": 60,
+        "cpu_refresh": 30,
+        "net_refresh": 30,
+        "mem_window": 1200,
+        "swap_window": 3600,
+        "disk_window": 1200,
+        "partition_window": 1200,
+        "cpu_window": 1200,
+        "net_window": 1200,
+        "radosgw_url": "http://127.0.0.1:80",
+        "radosgw_admin": "admin",
+        "radosgw_key": "access-key",
+        "radosgw_secret": "secret-key"
+    }
     ```
 
 ## Installation of InkscopeProbe
