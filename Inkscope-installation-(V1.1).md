@@ -24,13 +24,15 @@ Apache V2 is already installed
 
 1. Modify Apache conf file **/etc/apache2/ports.conf** to add the following line
 
+    ```ApacheConf
         Listen 8080
+    ```
 
 1. Create a virtual host named **inkScope**
 
     in the folder */etc/apache2/sites-available* ,
     create a file *inkScope.conf* with this content:
-
+    ```ApacheConf
         <VirtualHost *:8080>
             ServerName  localhost
             ServerAdmin webmaster@localhost
@@ -66,6 +68,7 @@ Apache V2 is already installed
 
             CustomLog ${APACHE_LOG_DIR}/access.log combined
         </VirtualHost>
+    ```
 
     Be sure to modify *{inkScope_folder}*  and *{ceph_rest_api_url}* with the appropriate values
 
@@ -115,6 +118,7 @@ Apache V2 is already installed
 
     The configuration file looks like this:
 
+    ```Json
                 {    
                 "ceph_conf": "/etc/ceph/ceph.conf",
                 "ceph_rest_api": "10.10.10.11:5000",
@@ -153,6 +157,7 @@ Apache V2 is already installed
                 "radosgw_key": "access-key",
                 "radosgw_secret": "secret-key"
                 }
+    ```
 
 ## Installation of InkscopeProbe
 **InkscopeProbe** collects Ceph cluster metrics and host metrics and put them in a database named as the cluster and put the data in dedicated mongodb collection. The datamodel is described in datamodel.txt and datamodeloverview.odp
@@ -223,7 +228,9 @@ Cephprobe is defined as a daemon:
 
 1. Modify /etc/apache2/site-available/inkScope.conf to add the following line after _ProxyPass /ceph-rest-api/ ..._:
 
+```ApacheConf
         ProxyPass /shell http://<hostname>:4200/
+```
 
     where hostname is the host where shell in a box is installed.
 
