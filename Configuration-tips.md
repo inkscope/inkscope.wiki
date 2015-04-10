@@ -12,16 +12,18 @@ If the example below, we have leave the access to a user named "inkscope", and t
 
 I you use this mechanism, you should put the host where inkscope it installed in the authorized hosts
 
-    AuthUserFile /var/www/inkscope/.htpassword
-    AuthName "Secured access"
-    AuthType Basic
-    <LIMIT GET POST DELETE UPDATE>
-        <RequireAny>
-            require user inkscope
-            require host myHost1
-            require host myHost2
-        </RequireAny>
-     </LIMIT>
+```ApacheConf
+AuthUserFile /var/www/inkscope/.htpassword
+AuthName "Secured access"
+AuthType Basic
+<LIMIT GET POST DELETE UPDATE>
+    <RequireAny>
+        require user inkscope
+        require host myHost1
+        require host myHost2
+    </RequireAny>
+</LIMIT>
+```
 
 For more information on .htaccess, have a look at [Apache htaccess tutorial](http://httpd.apache.org/docs/current/howto/htaccess.html)
 
@@ -29,18 +31,21 @@ For more information on .htaccess, have a look at [Apache htaccess tutorial](htt
 # Rados gateway administration
 
 In order to manage radosgw users and buckets, you must first create a dedicated user via the radosdw-admin command line. 
-
-    radosgw-admin user create --uid=inkscope --display-name="Inkscope admin" \
-                              --access-key=accesskey --secret=secretkey \
-                              --caps="users=*;metadata=*;buckets=*"
+```
+radosgw-admin user create --uid=inkscope --display-name="Inkscope admin" \
+                          --access-key=accesskey --secret=secretkey \
+                          --caps="users=*;metadata=*;buckets=*"
+```
 
 accesskey and secretkey must be set in inkscope.conf file.
 
+```Json
     "radosgw_url": "http://my-radosgw-host",
     "radosgw_admin": "admin",
     "radosgw_key": "accesskey",
     "radosgw_secret": "secretkey",
- 
+```
+
 The "radosgw_admin" should match the ceph config parameter _rgw_admin_entry_ (default is admin)
 
 # ceph-rest-api
@@ -59,18 +64,23 @@ You need to create a ceph user named client.restapi with caps : [mds] allow, [mo
 
 Then you need to add the following section in your \<cluster\>.conf:
 
-    [client.restapi]
-        log_file = /dev/null
-        keyring = /etc/ceph/ceph.client.restapi.keyring
+```
+[client.restapi]
+    log_file = /dev/null
+    keyring = /etc/ceph/ceph.client.restapi.keyring
+```
 
 After that, you need to add the following lines to your Apache inkscope.conf and **delete the lines** referring to proxy:
 
-    RewriteEngine On
-    RewriteRule ^/ceph-rest-api/(.*)$ /ceph_rest_api/api/v0.1/$1 [R=301,NC,L]
-    WSGIScriptAlias /ceph_rest_api /var/www/inkscope/inkscopeCtrl/ceph-rest-api.wsgi
-    <Directory "/var/www/inkscope/inkScopeCtrl">
-        Require all granted
-    </Directory>
+```ApacheConf
+RewriteEngine On
+RewriteRule ^/ceph-rest-api/(.*)$ /ceph_rest_api/api/v0.1/$1 [R=301,NC,L]
+WSGIScriptAlias /ceph_rest_api /var/www/inkscope/inkscopeCtrl/ceph-rest-api.wsgi
+<Directory "/var/www/inkscope/inkScopeCtrl">
+    Require all granted
+</Directory>
+```
+
 ![](https://github.com/inkscope/inkscope/raw/master/documentation/ceph-rest-api-via-wsgi.png)
 
 You need also to enable mod_rewrite module:
@@ -80,13 +90,17 @@ You need also to enable mod_rewrite module:
 
 When this is done, you will have to modify the file /opt/inkscope/etc/inkscope.conf:
 
-    "ceph_rest_api": "ceph_rest_api_host:5000",
-    "ceph_rest_api_subfolder": "",
+```Json
+"ceph_rest_api": "ceph_rest_api_host:5000",
+"ceph_rest_api_subfolder": "",
+```
 
 to
 
-    "ceph_rest_api": "inkscope_host:inkscope_port",
-    "ceph_rest_api_subfolder": "ceph_rest_api",
+```Json
+"ceph_rest_api": "inkscope_host:inkscope_port",
+"ceph_rest_api_subfolder": "ceph_rest_api",
+```
 
 Don't forget to restart cephprobe.py after this.
 
