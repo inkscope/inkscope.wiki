@@ -16,15 +16,13 @@ What the functionnalities to forbid for supervirors:
 - RGW bucket management (button 'new bucket' and all action buttons in bucket detail)
 - Misc / Erasure profile management (button 'new profile', delete')
 
-##The Apache way##
 ###client side###
 At the client side, we just have to hide the access to forbidden page, or hide forbidden action buttons.
 For this we could apply a ccs style class (with display:none)
+
 ###server side###
-- serve the css according tu user
+- serve the css according to user
 - forbid access to some page with .htaccess
 - control apache connected user in inkscopeCtrl and apply restriction.
 - for actions using directy ceph-rest-api, we can restrict to GET requests for supervizors with .htaccess.
  
-##The Calamari way##
-If inkscope evolves to using exclusively the Calamari rest API, we could make benefit of the Calamari user management. 
