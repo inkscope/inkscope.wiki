@@ -6,8 +6,7 @@ Pool
 
 RBD
 
-- Create/Delete/Resize/List `through command lines, not in rest API`
-- Snapshot/List/Clone `through command lines, not in rest API`
+- 
 
 OSD
 
@@ -19,7 +18,6 @@ PG
 
 - Affichage sous forme de liste pour un OSD quel la liste des PG qu'il protège
 - Afficher la liste des PG qui sont dans un état quelconque et sur quel OSD ils sont localisés
-- _(done) Filtre pour afficher les PG qui ont un problème_
 - Planification des opérations de Scrub et deep-scrub sur un OSD `need to use or write o scheduling system. Not included natively in ceph`
 - PG repair
 
