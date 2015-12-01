@@ -1,6 +1,5 @@
 Pool 
 
-- _(done) Create/List/Delete snapshots_
 - Export of snapshot ?
 - List of objects in a pool with filter `through command lines, not in rest API`
 
