@@ -36,6 +36,12 @@ radosgw-admin user create --uid=inkscope --display-name="Inkscope admin" \
                           --access-key=accesskey --secret=secretkey \
                           --caps="users=*;metadata=*;buckets=*"
 ```
+or
+```
+radosgw-admin user create --uid=inkscope --display-name="Inkscope admin" \
+                          --access-key=accesskey --secret=secretkey \
+                          --system
+```
 
 accesskey and secretkey must be set in inkscope.conf file.
 
