@@ -5,7 +5,7 @@ Configuration tips:
 
 # Security
 
-There's natively no security mechanism in inkscope.
+There's natively no security mechanism in inkscope before V1.3.
 
 If you want to protect the access, you could use Apache access control system, aka .htaccess file.
 If the example below, we have leave the access to a user named "inkscope", and to every request from hosts called "myHost1" and "myHost2". 
