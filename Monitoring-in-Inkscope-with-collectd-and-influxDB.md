@@ -20,54 +20,54 @@ network is the minimum for our case
 
 add a configuration file named ceph_plugins.conf in /etc/collectd/collectd.conf.d/ with this content:
 
-<LoadPlugin "python">
-    Globals true
-</LoadPlugin>
+    <LoadPlugin "python">
+        Globals true
+    </LoadPlugin>
 
-<Plugin "python">
-    ModulePath "/usr/lib/collectd/plugins/ceph"
+    <Plugin "python">
+        ModulePath "/usr/lib/collectd/plugins/ceph"
 
-    Import "ceph_latency_plugin"
+        Import "ceph_latency_plugin"
 
-    <Module "ceph_latency_plugin">
-        Verbose "True"
-        Cluster "ceph"
-        Interval "60"
-    </Module>
+        <Module "ceph_latency_plugin">
+            Verbose "True"
+            Cluster "ceph"
+            Interval "60"
+        </Module>
 
-    Import "ceph_monitor_plugin"
+        Import "ceph_monitor_plugin"
 
-    <Module "ceph_monitor_plugin">
-        Verbose "True"
-        Cluster "ceph"
-        Interval "60"
-    </Module>
+        <Module "ceph_monitor_plugin">
+            Verbose "True"
+            Cluster "ceph"
+            Interval "60"
+        </Module>
 
-    Import "ceph_osd_plugin"
+        Import "ceph_osd_plugin"
 
-    <Module "ceph_osd_plugin">
-        Verbose "True"
-        Cluster "ceph"
-        Interval "60"
-    </Module>
+        <Module "ceph_osd_plugin">
+            Verbose "True"
+            Cluster "ceph"
+            Interval "60"
+        </Module>
 
-    Import "ceph_pg_plugin"
+        Import "ceph_pg_plugin"
 
-    <Module "ceph_pg_plugin">
-        Verbose "True"
-        Cluster "ceph"
-        Interval "60"
-    </Module>
+        <Module "ceph_pg_plugin">
+            Verbose "True"
+            Cluster "ceph"
+            Interval "60"
+        </Module>
 
-    Import "ceph_pool_plugin"
+        Import "ceph_pool_plugin"
 
-    <Module "ceph_pool_plugin">
-        Verbose "True"
-        Cluster "ceph"
-        Interval "60"
-        TestPool "test"
-    </Module>
-</Plugin>
+        <Module "ceph_pool_plugin">
+            Verbose "True"
+            Cluster "ceph"
+            Interval "60"
+            TestPool "test"
+        </Module>
+    </Plugin>
 
 
 #InfluxDB installation
@@ -75,15 +75,18 @@ add a configuration file named ceph_plugins.conf in /etc/collectd/collectd.conf.
 see also https://docs.influxdata.com/influxdb/v0.9/introduction/installation/#ubuntu-debian
 
 add repository:
-'
+
     curl -sL https://repos.influxdata.com/influxdb.key | sudo apt-key add -
+
     source /etc/lsb-release
+
     echo "deb https://repos.influxdata.com/${DISTRIB_ID,,} ${DISTRIB_CODENAME} stable" | sudo tee /etc/apt/sources.list.d/influxdb.list
-'
+
 
 installation and start:
     
     apt-get update && sudo apt-get install influxdb
+
     service influxdb start
 
 
@@ -92,14 +95,14 @@ installation and start:
 InfluxDB configuration to accept Collectd protocol:
 in /etc/influxdb/influxdb.conf, add:
 
-[collectd]
-  enabled = true
-  bind-address = ":8096"
-  database = "collectd"
-  typesdb = "/usr/share/collectd/types.db"
+    [collectd]
+      enabled = true
+      bind-address = ":8096"
+      database = "collectd"
+      typesdb = "/usr/share/collectd/types.db"
 
 restart influxdb:
-/etc/init.d/influxdb restart
+    /etc/init.d/influxdb restart
 
 
 #create collectd database in InfluxDB:
@@ -108,10 +111,10 @@ restart influxdb:
 
 in /etc/collectd/collectd.conf, activate the network plugin :
 Loadplugin network
-...
-<Plugin "network">
-  Server "influxdb-host-name" "8096" 
-</Plugin "network">
+
+    <Plugin "network">
+      Server "influxdb-host-name" "8096" 
+    </Plugin "network">
 
 #inkscope configuration to use collectD/influxDB data
 in the configuration file /opt/inkscope/etc/inkscope.conf, add a line with
