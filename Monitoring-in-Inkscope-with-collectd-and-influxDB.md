@@ -1,3 +1,5 @@
+**Collectd and ceph plugins are needed on a single machine where ceph is installed. You can install collectd on other machines if you want to collect other metrics that Ceph's.**
+
 
 #CollectD  installation 
 
