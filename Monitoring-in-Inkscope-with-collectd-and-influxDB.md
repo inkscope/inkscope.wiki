@@ -115,6 +115,9 @@ restart influxdb:
 in /etc/collectd/collectd.conf, activate the network plugin :
 
     Loadplugin network
+    .
+    .
+    .
     <Plugin "network">
       Server "influxdb-host-name" "8096" 
     </Plugin "network">
