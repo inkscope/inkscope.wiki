@@ -16,9 +16,9 @@ network is the minimum for our case
 
     unzip master.zip
 
-    mkdir /usr/lib/collectd/plugins/ceph
+    mkdir -p /usr/lib/collectd/plugins/ceph
 
-    cp -p  collectd-ceph-master/plugins/* /usr/lib/collectd/plugins/ceph`
+    cp -p  collectd-ceph-master/plugins/* /usr/lib/collectd/plugins/ceph
 
 add a configuration file named ceph_plugins.conf in /etc/collectd/collectd.conf.d/ with this content:
 
