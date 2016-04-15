@@ -5,7 +5,7 @@
 
 `apt-get install collectd`
 
-in /etc/collectd/collectd.conf, activate adn desactivate plugins:
+in /etc/collectd/collectd.conf, activate and desactivate plugins:
 
 network is the minimum for our case
 
