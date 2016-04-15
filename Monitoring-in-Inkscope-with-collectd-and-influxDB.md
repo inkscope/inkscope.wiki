@@ -104,7 +104,8 @@ in /etc/influxdb/influxdb.conf, add:
       typesdb = "/usr/share/collectd/types.db"
 
 restart influxdb:
-    /etc/init.d/influxdb restart
+
+    service influxdb restart
 
 
 #create collectd database in InfluxDB:
