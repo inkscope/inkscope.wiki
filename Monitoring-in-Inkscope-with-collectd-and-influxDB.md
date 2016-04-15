@@ -113,8 +113,8 @@ restart influxdb:
     curl -X POST 'http://localhost:8086/db?u=root&p=root' -d '{"name": "collectd"}'
 
 in /etc/collectd/collectd.conf, activate the network plugin :
-Loadplugin network
 
+    Loadplugin network
     <Plugin "network">
       Server "influxdb-host-name" "8096" 
     </Plugin "network">
