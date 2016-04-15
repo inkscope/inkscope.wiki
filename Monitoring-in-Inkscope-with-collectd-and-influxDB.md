@@ -5,6 +5,11 @@
 
 `apt-get install collectd`
 
+ou pour centos
+
+`yum  install collectd` 
+(vérifier que le package comporte bien le fichier getsigchld.py )
+
 in /etc/collectd/collectd.conf, activate and desactivate plugins:
 
 network is the minimum for our case
@@ -28,9 +33,9 @@ add a configuration file named ceph_plugins.conf in /etc/collectd/collectd.conf.
 
     <Plugin "python">
         ModulePath "/usr/lib/collectd/plugins/ceph"
-
+        #Import "getsigchld"  #uncomment for centos
         Import "ceph_latency_plugin"
-
+       
         <Module "ceph_latency_plugin">
             Verbose "True"
             Cluster "ceph"
@@ -44,7 +49,7 @@ add a configuration file named ceph_plugins.conf in /etc/collectd/collectd.conf.
             Cluster "ceph"
             Interval "60"
         </Module>
-
+        
         Import "ceph_osd_plugin"
 
         <Module "ceph_osd_plugin">
