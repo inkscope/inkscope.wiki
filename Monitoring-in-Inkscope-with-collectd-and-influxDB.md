@@ -120,7 +120,13 @@ in /etc/collectd/collectd.conf, activate the network plugin :
     .
     <Plugin "network">
       Server "influxdb-host-name" "8096" 
-    </Plugin "network">
+    </Plugin>
+
+Restart collectd
+
+    service collectd restart
+
+verify log in /var/log/syslog
 
 #inkscope configuration to use collectD/influxDB data
 in the configuration file /opt/inkscope/etc/inkscope.conf, add a line with
