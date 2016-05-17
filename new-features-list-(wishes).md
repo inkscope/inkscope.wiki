@@ -9,15 +9,15 @@ RBD
 
 OSD
 - Lancement à la demande des opérations de Scrub et deep-scrub sur un OSD
-- Planification des opérations de Scrub et deep-scrub sur un OSD `need to use or write o scheduling system. Not included natively in ceph`
+- Planification des opérations de Scrub et deep-scrub sur un OSD `need to use or write a scheduling system. Not included natively in ceph`
 - Changer les paramètres ratio et full_ratio, backfill `directly in ceph.conf ?`
-- Graphic for « ceph osd perf » in OSDs Performance page
 
 PG
 
-- Affichage sous forme de liste pour un OSD quel la liste des PG qu'il protège
+- Affichage pour un OSD de la liste des PG qu'il protège sous forme de liste
 - Afficher la liste des PG qui sont dans un état quelconque et sur quel OSD ils sont localisés
-- Planification des opérations de Scrub et deep-scrub sur un OSD `need to use or write o scheduling system. Not included natively in ceph`
+- Lancement à la demande des opérations de Scrub et deep-scrub sur un PG
+- Planification des opérations de Scrub et deep-scrub sur un PG `need to use or write a scheduling system. Not included natively in ceph`
 - PG repair
 
 RGW
@@ -25,6 +25,10 @@ RGW
 - Afficher les zones en cas de zoning de RGW `through command lines, not in rest API`
 - Visualisation des metadonnées des différentes zones `through command lines, not in rest API`
 - Visualisation de Placement tag des différentes zones `through command lines, not in rest API`
+
+RBAC
+- gérer plus finement les droits d'accès sur les images RBD et pools
+
 
 Evolution globale
 
