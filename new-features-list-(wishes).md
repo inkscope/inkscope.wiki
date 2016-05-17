@@ -8,7 +8,7 @@ RBD
 - 
 
 OSD
-
+- Lancement à la demande des opérations de Scrub et deep-scrub sur un OSD
 - Planification des opérations de Scrub et deep-scrub sur un OSD `need to use or write o scheduling system. Not included natively in ceph`
 - Changer les paramètres ratio et full_ratio, backfill `directly in ceph.conf ?`
 - Graphic for « ceph osd perf » in OSDs Performance page
