@@ -2,6 +2,7 @@ Pool
 
 - Export of snapshot ?
 - List of objects in a pool with filter `through command lines, not in rest API`
+- CRUD pools de cache
 
 RBD
 
@@ -21,7 +22,7 @@ PG
 - PG repair
 
 RGW
-
+- interfaçage avec Keystone
 - Afficher les zones en cas de zoning de RGW `through command lines, not in rest API`
 - Visualisation des metadonnées des différentes zones `through command lines, not in rest API`
 - Visualisation de Placement tag des différentes zones `through command lines, not in rest API`
