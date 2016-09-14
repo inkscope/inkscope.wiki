@@ -6,7 +6,7 @@ Pool
 
 RBD
 
-- 
+- Qui attache une image?
 
 OSD
 - Lancement à la demande des opérations de Scrub et deep-scrub sur un OSD
@@ -30,7 +30,7 @@ RGW
 RBAC
 - gérer plus finement les droits d'accès sur les images RBD et pools
 
-
 Evolution globale
 
 - Envoi de mail dans Inkscope
+- Adaptation continue aux évolutions de CEPH (Version et ceph-rest-api)
