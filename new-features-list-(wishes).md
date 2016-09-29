@@ -7,6 +7,7 @@ Pool
 RBD
 
 - Qui attache une image?
+- Débit par RBD?
 
 OSD
 - Lancement à la demande des opérations de Scrub et deep-scrub sur un OSD
