@@ -5,12 +5,11 @@
 
 `apt-get install collectd`
 
-ou pour centos
+or on CentOS
 
-`yum  install collectd` 
-(vérifier que le package comporte bien le fichier getsigchld.py )
+`yum  install collectd` (Check that the package contains the file getsigchld.py)
 
-in /etc/collectd/collectd.conf, activate and desactivate plugins:
+in /etc/collectd/collectd.conf, activate and deactivate plugins:
 
 network is the minimum for our case
 
@@ -97,9 +96,9 @@ installation and start:
     service influxdb start
 
 
-#Connection between collectd - influxDB 0.11
+#Connection between collectd - InfluxDB 0.11
 
-InfluxDB configuration to accept Collectd protocol:
+InfluxDB configuration to accepts the collectd protocol:
 in /etc/influxdb/influxdb.conf, add:
 
     [collectd]
